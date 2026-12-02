@@ -1,0 +1,22 @@
+# Publishes foxapis-ai-sdk-tools to npm with trusted publishing (OIDC): no npm token is stored anywhere.
+name: Publish to npm
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+  id-token: write        # lets npm check this run's identity instead of a token
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest   # trusted publishing needs npm 11.5.1 or newer
+      - run: npm i --no-save ai@5 zod@3
+      - run: node test.mjs
+      - run: npm publish --provenance --access public

@@ -1,0 +1,17 @@
+{
+  "name": "foxapis-ai-sdk-tools",
+  "version": "1.0.0",
+  "description": "FoxAPIs people and company intelligence as tools for the Vercel AI SDK: enrich a person, find a work email, search the UK company register.",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": "./index.mjs",
+  "files": ["index.mjs", "README.md"],
+  "engines": { "node": ">=18" },
+  "peerDependencies": { "ai": "^5.0.0 || ^6.0.0", "zod": "^3.25.0 || ^4.0.0" },
+  "license": "MIT",
+  "homepage": "https://foxapis.com/docs/",
+  "repository": { "type": "git", "url": "git+https://github.com/OsakaSaul/foxapis-ai-sdk-tools.git" },
+  "publishConfig": { "access": "public", "provenance": true },
+  "scripts": { "test": "node test.mjs" },
+  "keywords": ["foxapis", "ai-sdk", "vercel", "tools", "people", "company", "due-diligence", "mcp"]
+}
